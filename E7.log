@@ -1,0 +1,14 @@
+E7: 12 runs
+E7 A_t11-s0                                 best=0.9050@16 final=0.9046 gap=+0.0782 292s
+E7 A_t11-s1                                 best=0.9046@26 final=0.9042 gap=+0.0812 295s
+E7 A_t11-s2                                 best=0.9058@27 final=0.8996 gap=+0.0837 287s
+E7 B_t19-s0                                 best=0.9102@26 final=0.9068 gap=+0.0831 627s
+E7 B_t19-s1                                 best=0.9068@28 final=0.9059 gap=+0.0814 626s
+E7 C_t20-s0                                 best=0.9058@27 final=0.9010 gap=+0.0693 189s
+E7 B_t19-s2                                 best=0.9071@20 final=0.9058 gap=+0.0797 631s
+E7 C_t20-s1                                 best=0.9034@16 final=0.8992 gap=+0.0700 189s
+E7 C_t20-s2                                 best=0.9042@29 final=0.9027 gap=+0.0715 188s
+E7 D_manualE5-s0                            best=0.9071@30 final=0.9071 gap=+0.0682 613s
+E7 D_manualE5-s1                            best=0.9062@26 final=0.9036 gap=+0.0707 628s
+E7 D_manualE5-s2                            best=0.9065@24 final=0.9051 gap=+0.0684 617s
+E7 DONE

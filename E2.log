@@ -1,0 +1,26 @@
+E2: 24 runs
+E2 sgd-lr0.01-s1                            best=0.8770@18 final=0.8752 gap=+0.0187 80s
+E2 sgd-lr0.01-s0                            best=0.8807@20 final=0.8807 gap=+0.0181 80s
+E2 sgd-lr0.03-s1                            best=0.8887@19 final=0.8877 gap=+0.0303 78s
+E2 sgd-lr0.03-s0                            best=0.8912@18 final=0.8896 gap=+0.0373 78s
+E2 sgd-lr0.1-s0                             best=0.8981@19 final=0.8963 gap=+0.0497 76s
+E2 sgd-lr0.1-s1                             best=0.8962@19 final=0.8876 gap=+0.0458 77s
+E2 momentum-lr0.003-s1                      best=0.8898@20 final=0.8898 gap=+0.0368 86s
+E2 momentum-lr0.003-s0                      best=0.8895@17 final=0.8813 gap=+0.0423 88s
+E2 momentum-lr0.01-s0                       best=0.8949@17 final=0.8889 gap=+0.0517 83s
+E2 momentum-lr0.01-s1                       best=0.8974@20 final=0.8974 gap=+0.0438 84s
+E2 momentum-lr0.03-s0                       best=0.8954@18 final=0.8872 gap=+0.0469 82s
+E2 momentum-lr0.03-s1                       best=0.8992@16 final=0.8937 gap=+0.0407 82s
+E2 adagrad-lr0.003-s1                       best=0.8944@20 final=0.8944 gap=+0.0346 96s
+E2 adagrad-lr0.003-s0                       best=0.8950@18 final=0.8926 gap=+0.0404 98s
+E2 adagrad-lr0.01-s0                        best=0.9023@20 final=0.9023 gap=+0.0508 90s
+E2 adagrad-lr0.01-s1                        best=0.8992@18 final=0.8962 gap=+0.0546 91s
+E2 adagrad-lr0.03-s0                        best=0.8967@19 final=0.8965 gap=+0.0489 91s
+E2 adagrad-lr0.03-s1                        best=0.8971@19 final=0.8956 gap=+0.0461 91s
+E2 adam-lr0.0003-s0                         best=0.8969@17 final=0.8911 gap=+0.0570 101s
+E2 adam-lr0.0003-s1                         best=0.8962@13 final=0.8930 gap=+0.0612 101s
+E2 adam-lr0.001-s0                          best=0.8931@17 final=0.8853 gap=+0.0476 102s
+E2 adam-lr0.001-s1                          best=0.9012@20 final=0.9012 gap=+0.0449 103s
+E2 adam-lr0.003-s0                          best=0.8913@17 final=0.8884 gap=+0.0288 121s
+E2 adam-lr0.003-s1                          best=0.8948@20 final=0.8948 gap=+0.0298 120s
+E2 DONE

@@ -1,0 +1,58 @@
+final config: Config(name='final', hidden=[1024, 512, 256], activation='relu', init='he', optimizer='adagrad', lr=0.027993814685145217, batchnorm=True, dropout=0.189, weight_decay=1.1149743006942552e-06, batch_size=100, epochs=25, seed=0, train_subset=None)
+[final] ep  1 tr=0.8827 va=nan (18s)
+[final] ep  2 tr=0.8888 va=nan (36s)
+[final] ep  3 tr=0.9096 va=nan (54s)
+[final] ep  4 tr=0.9088 va=nan (71s)
+[final] ep  5 tr=0.9187 va=nan (89s)
+[final] ep  6 tr=0.9264 va=nan (108s)
+[final] ep  7 tr=0.9315 va=nan (127s)
+[final] ep  8 tr=0.9374 va=nan (145s)
+[final] ep  9 tr=0.9359 va=nan (162s)
+[final] ep 10 tr=0.9403 va=nan (182s)
+[final] ep 11 tr=0.9384 va=nan (200s)
+[final] ep 12 tr=0.9549 va=nan (219s)
+[final] ep 13 tr=0.9531 va=nan (238s)
+[final] ep 14 tr=0.9613 va=nan (256s)
+[final] ep 15 tr=0.9612 va=nan (274s)
+[final] ep 16 tr=0.9649 va=nan (293s)
+[final] ep 17 tr=0.9592 va=nan (312s)
+[final] ep 18 tr=0.9721 va=nan (331s)
+[final] ep 19 tr=0.9685 va=nan (350s)
+[final] ep 20 tr=0.9722 va=nan (369s)
+[final] ep 21 tr=0.9692 va=nan (388s)
+[final] ep 22 tr=0.9723 va=nan (408s)
+[final] ep 23 tr=0.9773 va=nan (428s)
+[final] ep 24 tr=0.9780 va=nan (446s)
+[final] ep 25 tr=0.9795 va=nan (464s)
+{
+ "config": {
+  "activation": "relu",
+  "init": "he",
+  "batchnorm": true,
+  "optimizer": "adagrad",
+  "hidden": [
+   1024,
+   512,
+   256
+  ],
+  "lr": 0.027993814685145217,
+  "dropout": 0.189,
+  "weight_decay": 1.1149743006942552e-06,
+  "epochs": 25
+ },
+ "test_acc": 0.9049,
+ "per_class_acc": {
+  "T-shirt/top": 0.888,
+  "Trouser": 0.981,
+  "Pullover": 0.836,
+  "Dress": 0.907,
+  "Coat": 0.85,
+  "Sandal": 0.978,
+  "Shirt": 0.698,
+  "Sneaker": 0.969,
+  "Bag": 0.978,
+  "Ankle boot": 0.964
+ },
+ "train_acc_last": 0.9795,
+ "time_sec": 463.81582617759705
+}

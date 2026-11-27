@@ -1,0 +1,32 @@
+{
+ "config": {
+  "activation": "relu",
+  "init": "he",
+  "batchnorm": true,
+  "optimizer": "adagrad",
+  "hidden": [
+   1024,
+   512,
+   256
+  ],
+  "lr": 0.027993814685145217,
+  "dropout": 0.189,
+  "weight_decay": 1.1149743006942552e-06,
+  "epochs": 25
+ },
+ "test_acc": 0.9049,
+ "per_class_acc": {
+  "T-shirt/top": 0.888,
+  "Trouser": 0.981,
+  "Pullover": 0.836,
+  "Dress": 0.907,
+  "Coat": 0.85,
+  "Sandal": 0.978,
+  "Shirt": 0.698,
+  "Sneaker": 0.969,
+  "Bag": 0.978,
+  "Ankle boot": 0.964
+ },
+ "train_acc_last": 0.9795,
+ "time_sec": 463.81582617759705
+}

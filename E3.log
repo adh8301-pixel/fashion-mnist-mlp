@@ -1,0 +1,22 @@
+E3: 20 runs
+E3 depth2-bn0-s1                            best=0.8989@17 final=0.8986 gap=+0.0364 63s
+E3 depth2-bn0-s0                            best=0.9012@18 final=0.9001 gap=+0.0360 63s
+E3 depth2-bn1-s0                            best=0.8995@19 final=0.8917 gap=+0.0846 71s
+E3 depth2-bn1-s1                            best=0.8993@7 final=0.8937 gap=+0.0836 73s
+E3 depth3-bn0-s0                            best=0.9016@20 final=0.9016 gap=+0.0427 75s
+E3 depth3-bn0-s1                            best=0.9016@19 final=0.8975 gap=+0.0464 75s
+E3 depth3-bn1-s0                            best=0.9000@9 final=0.8917 gap=+0.0915 92s
+E3 depth3-bn1-s1                            best=0.9005@15 final=0.8953 gap=+0.0911 95s
+E3 depth4-bn0-s0                            best=0.9023@20 final=0.9023 gap=+0.0508 92s
+E3 depth4-bn0-s1                            best=0.8992@18 final=0.8962 gap=+0.0546 92s
+E3 depth4-bn1-s0                            best=0.9022@11 final=0.8980 gap=+0.0917 115s
+E3 depth4-bn1-s1                            best=0.8994@17 final=0.8976 gap=+0.0943 117s
+E3 depth5-bn0-s0                            best=0.8985@17 final=0.8983 gap=+0.0593 111s
+E3 depth5-bn0-s1                            best=0.8983@12 final=0.8969 gap=+0.0575 109s
+E3 depth5-bn1-s0                            best=0.8987@18 final=0.8926 gap=+0.0971 136s
+E3 depth5-bn1-s1                            best=0.8992@16 final=0.8944 gap=+0.0953 138s
+E3 lrx0.1-bn0-s0                            best=0.8782@18 final=0.8780 gap=+0.0170 96s
+E3 lrx0.1-bn1-s0                            best=0.8850@20 final=0.8850 gap=+0.0433 117s
+E3 lrx10.0-bn0-s0                           best=0.8814@17 final=0.8805 gap=+0.0265 97s
+E3 lrx10.0-bn1-s0                           best=0.8978@16 final=0.8870 gap=+0.0752 116s
+E3 DONE

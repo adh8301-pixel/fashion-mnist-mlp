@@ -1,0 +1,9 @@
+E5: 7 runs
+E5 none                                     best=0.9098@25 final=0.9098 gap=+0.0890 471s
+E5 wd0.0001                                 best=0.9065@25 final=0.9065 gap=+0.0923 472s
+E5 wd0.001                                  best=0.9021@21 final=0.8928 gap=+0.0808 486s
+E5 do0.1                                    best=0.9077@15 final=0.9054 gap=+0.0882 513s
+E5 do0.3                                    best=0.9067@19 final=0.9063 gap=+0.0643 532s
+E5 do0.5                                    best=0.9017@25 final=0.9017 gap=+0.0383 541s
+E5 wd1e-4+do0.2                             best=0.9058@24 final=0.9056 gap=+0.0766 496s
+E5 DONE

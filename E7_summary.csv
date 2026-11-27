@@ -1,0 +1,5 @@
+group,n,best_val_mean,best_val_std,final_val_mean,gap_mean,best_epoch,time_sec,hidden,lr,optimizer,batchnorm,dropout,weight_decay
+B_t19,3,0.908,0.0019,0.9062,0.0814,24.6667,628.0314,"[1024, 512, 256]",0.028,adagrad,True,0.189,0.0
+D_manualE5,3,0.9066,0.0005,0.9053,0.0691,26.6667,619.2007,"[1024, 512, 256]",0.01,adagrad,True,0.3,0.0
+A_t11,3,0.9051,0.0006,0.9028,0.081,23.0,291.4476,"[512, 512]",0.0098,adagrad,True,0.157,0.0
+C_t20,3,0.9045,0.0012,0.901,0.0703,24.0,188.8559,"[256, 256, 256, 256]",0.0149,adagrad,True,0.128,0.0

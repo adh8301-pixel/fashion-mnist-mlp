@@ -1,0 +1,11 @@
+# data (download_data.py로 받기)
+data/
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+# OS
+.DS_Store
+Thumbs.db

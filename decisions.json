@@ -1,0 +1,141 @@
+{
+ "activation": "relu",
+ "init": "he",
+ "_why": {
+  "E1": "ReLU+He best_val 평균 0.877 > ReLU+Xavier 0.864 >> 나머지(<0.2, 학습 실패)",
+  "E2": "옵티마이저별 lr 3개 튜닝 후 비교: AdaGrad(lr=0.01) best_val 0.9008로 1위, 5/10 epoch 시점 수렴도 가장 빠르고 lr 3개 모두 0.895 이상(민감도 낮음). 단 상위 4개 차이(≤0.4%p)가 seed 편차 수준 -> E6에서 Adam과 재비교",
+  "E3": "최적 lr에서 BN 유무 최고 val 차이 없음(±0.1%p), 그러나 lr x0.1에서 +0.7%p, lr x10에서 +1.6%p로 lr 민감도 크게 감소 + 수렴 빠름 -> 채택. 단 train-val gap이 5%->9%로 커짐 -> E5 정규화 필수. 깊이: 은닉 3~4층이 최고, 5층부터 하락",
+  "E4": "은닉 1층/너비 128은 열세(≤0.897). 너비≥256, 은닉 2~4층은 0.900~0.902로 평탄, 5층은 이득 없음. 피라미드형 [1024,512,256]이 0.9058로 최고(+0.36%p) -> 기본 구조로 채택, E6에서 경쟁 구조와 재검증(단일 seed라 확정 아님)",
+  "E5": "WD는 1e-4에서도 val acc 하락(0.9098->0.9065), 1e-3은 0.9021 -> 매우 약하게만 탐색. Dropout 0.3: 최고 acc는 동급(마지막 5ep 평균 0.9049 동일)이지만 val loss 0.457->0.290, gap 8.9%->6.4%로 과적합/과신 억제, 학습 후반 안정 -> 채택(0.1~0.4 탐색). 0.5는 과소적합",
+  "E6": "상위 6개 trial 모두 AdaGrad(평균/최대 모두 Adam 우위) -> AdaGrad 확정. 구조별 1위: [512,512] t11 0.9037, [1024,512,256] t19 0.9032, [256x4] t20 0.9017. 10 epoch 탐색이라 dropout 큰 설정이 불리 -> E5 수동 설정(do0.3)도 후보 D로 포함해 30 epoch x seed3 재검증",
+  "E7": "seed 3개 평균 best_val: B 0.9080±0.0019 > D 0.9066 > A 0.9051 > C 0.9045 -> B 채택. best epoch 평균 약 25 -> train 60k 재학습 시 25 epoch 고정"
+ },
+ "optimizer": "adagrad",
+ "lr": 0.01,
+ "batchnorm": true,
+ "hidden": [
+  1024,
+  512,
+  256
+ ],
+ "search_space": {
+  "n_trials": 30,
+  "epochs": 10,
+  "hidden": [
+   [
+    1024,
+    512,
+    256
+   ],
+   [
+    512,
+    512
+   ],
+   [
+    256,
+    256,
+    256,
+    256
+   ]
+  ],
+  "optimizer": [
+   "adagrad",
+   "adam"
+  ],
+  "log10_lr": {
+   "adagrad": [
+    -2.5,
+    -1.5
+   ],
+   "adam": [
+    -3.7,
+    -2.7
+   ]
+  },
+  "log10_wd": [
+   -6,
+   -4
+  ],
+  "dropout": [
+   0.1,
+   0.4
+  ]
+ },
+ "finalists": [
+  {
+   "activation": "relu",
+   "init": "he",
+   "batchnorm": true,
+   "optimizer": "adagrad",
+   "name": "A_t11",
+   "hidden": [
+    512,
+    512
+   ],
+   "lr": 0.00984261103945676,
+   "dropout": 0.157,
+   "weight_decay": 1.4456291805763796e-05
+  },
+  {
+   "activation": "relu",
+   "init": "he",
+   "batchnorm": true,
+   "optimizer": "adagrad",
+   "name": "B_t19",
+   "hidden": [
+    1024,
+    512,
+    256
+   ],
+   "lr": 0.027993814685145217,
+   "dropout": 0.189,
+   "weight_decay": 1.1149743006942552e-06
+  },
+  {
+   "activation": "relu",
+   "init": "he",
+   "batchnorm": true,
+   "optimizer": "adagrad",
+   "name": "C_t20",
+   "hidden": [
+    256,
+    256,
+    256,
+    256
+   ],
+   "lr": 0.014853403591948028,
+   "dropout": 0.128,
+   "weight_decay": 9.434657353518888e-06
+  },
+  {
+   "activation": "relu",
+   "init": "he",
+   "batchnorm": true,
+   "optimizer": "adagrad",
+   "name": "D_manualE5",
+   "hidden": [
+    1024,
+    512,
+    256
+   ],
+   "lr": 0.01,
+   "dropout": 0.3,
+   "weight_decay": 0.0
+  }
+ ],
+ "final": {
+  "activation": "relu",
+  "init": "he",
+  "batchnorm": true,
+  "optimizer": "adagrad",
+  "hidden": [
+   1024,
+   512,
+   256
+  ],
+  "lr": 0.027993814685145217,
+  "dropout": 0.189,
+  "weight_decay": 1.1149743006942552e-06,
+  "epochs": 25
+ }
+}

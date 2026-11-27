@@ -1,0 +1,12 @@
+E1: 10 runs
+E1 sigmoid-0.01-s0                          best=0.1000@1 final=0.1000 gap=-0.0006 64s
+E1 sigmoid-0.01-s1                          best=0.1000@1 final=0.1000 gap=+0.0028 66s
+E1 sigmoid-xavier-s0                        best=0.1912@8 final=0.1354 gap=+0.0014 61s
+E1 sigmoid-xavier-s1                        best=0.1342@14 final=0.1000 gap=+0.0028 61s
+E1 relu-0.01-s0                             best=0.1935@7 final=0.1274 gap=+0.0019 59s
+E1 relu-0.01-s1                             best=0.1962@7 final=0.1000 gap=-0.0001 58s
+E1 relu-xavier-s0                           best=0.8648@15 final=0.8648 gap=+0.0090 59s
+E1 relu-xavier-s1                           best=0.8631@13 final=0.8587 gap=+0.0021 58s
+E1 relu-he-s0                               best=0.8788@15 final=0.8788 gap=+0.0102 57s
+E1 relu-he-s1                               best=0.8748@14 final=0.8658 gap=+0.0121 57s
+E1 DONE

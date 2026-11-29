@@ -22,7 +22,7 @@
 각 단계는 앞 단계의 결정을 `results/decisions.json`에서 읽어 실험 조건으로 씁니다. 따라서 모든 결정에 근거가 되는 실험이 코드상으로 연결되어 있습니다.
 
 - **데이터 분할:** train 60k → train 50k / val 10k (클래스별 1,000장 계층 추출, seed 42)
-- **누수 방지:** 모든 결정은 validation으로만 합니다. test는 최종 모델 평가에 **단 1회**만 씁니다.
+- **누수 방지:** 모든 결정은 validation으로만 합니다. 과제 규정에 따라 코드는 테스트 데이터(`t10k`)를 내려받지도, 불러오지도 않습니다.
 - **재현성:** 실험마다 seed를 고정했고, 주요 단계는 seed 2~3개로 반복해 평균 ± 표준편차로 비교했습니다.
 
 | 단계 | 질문 (교재) | 핵심 근거 (val acc) | 결정 |
@@ -62,12 +62,13 @@
 
 ```bash
 pip install -r requirements.txt
-python download_data.py                  # data/fashion/ 에 데이터 4개 다운로드
+python download_data.py                  # data/fashion/ 에 학습 데이터 2개 다운로드 (test는 받지 않음)
 
 python experiments.py E1                 # E1 ~ E7 순서대로 (2코어 기준 전체 약 4~5시간)
 python analyze.py E1 E2 E3 E4 E5 E6 E7   # results/E*_summary.csv
-python train_final.py --team 6           # 60k 재학습 → network_Team6.pkl, test 1회 평가
-python check_submission.py network_Team6.pkl
+python train_final.py --team 6           # 학습 데이터 60k로 재학습 → network_Team6.pkl
+python check_submission.py network_Team6.pkl                 # 로드·예측 동작 확인
+python check_submission.py network_Team6.pkl test_data.pkl   # 교수님 배포 예시 파일로 확인 (입력 범위도 출력)
 ```
 
 - NumPy로만 계산하므로 CPU만 씁니다. `experiments.py`의 `N_WORKERS`를 코어 수에 맞추면 더 빨라집니다.
@@ -81,11 +82,11 @@ python check_submission.py network_Team6.pkl
 ├── fm_lib.py            # 데이터 분할, 실험 설정(Config), 학습 루프
 ├── experiments.py       # E1~E7 실험 정의와 병렬 실행
 ├── analyze.py           # 요약표와 그래프 생성
-├── train_final.py       # 최종 재학습, pkl 저장, test 평가
+├── train_final.py       # 최종 재학습(학습 데이터 60k), pkl 저장
 ├── check_submission.py  # 제출용 pkl 로드 검증
 ├── download_data.py
 ├── network_Team6.pkl    # 학습된 최종 모델
-├── results/             # 실험 로그(jsonl), 요약(csv), decisions.json, final.json
+├── results/             # 실험 로그(jsonl), 요약(csv), decisions.json
 ├── figures/             # 결과 그래프
 └── docs/                # 발표 슬라이드, 결과 보고서 (PDF)
 ```
@@ -95,7 +96,7 @@ python check_submission.py network_Team6.pkl
 - E4와 E5는 연산량 때문에 seed 1개로만 실험했습니다. 그래서 두 단계의 결정은 잠정으로 두고, E6·E7에서 다시 검증하는 구조로 보완했습니다.
 - 상위 후보 B와 D의 차이(0.14%p)는 B의 seed 간 표준편차(0.19%p)보다 작아서, 통계적으로 확실한 우위라고 하기는 어렵습니다.
 - 200장으로 평가하면 정확도 표준편차가 약 2.1%p라서, Competition 순위는 운의 영향이 큽니다.
-- `network_Team6.pkl`은 numpy 2.x에서 저장했기 때문에 numpy 1.x 환경에서는 로드되지 않을 수 있습니다. 그런 환경에서는 `train_final.py`로 다시 생성하세요.
+- `network_Team6.pkl`은 numpy 1.24 / 1.26 / 2.x에서 모두 로드되도록 저장했습니다.
 
 ## 7. 참고문헌
 

@@ -1,7 +1,8 @@
 """Fashion-MNIST 팀플 공통 라이브러리.
 
 - 교재(밑바닥부터 시작하는 딥러닝) common/ 모듈만 사용 (4~6장 범위)
-- 데이터: train 60k -> train 50k / val 10k (계층 추출, seed 고정). test 10k는 최종 평가 때만 사용.
+- 데이터: train 60k -> train 50k / val 10k (계층 추출, seed 고정).
+- 테스트 데이터(t10k)는 과제 규정에 따라 어디서도 불러오지 않는다. 모든 결정은 validation으로만 한다.
 """
 from __future__ import annotations
 
@@ -33,17 +34,18 @@ OPTIMIZERS = {"sgd": SGD, "momentum": Momentum, "adagrad": AdaGrad, "adam": Adam
 # Data
 # ----------------------------------------------------------------------------
 def load_split(full_train: bool = False) -> dict[str, np.ndarray]:
-    """train/val (또는 full train)와 test를 반환. 픽셀은 /255 정규화, 784차원 flatten."""
+    """학습 데이터 60k만 불러와 train/val로 나눠 반환 (full_train=True면 60k 전체를 train으로).
+
+    픽셀은 /255 정규화, 784차원 flatten. 테스트 데이터(kind='t10k')는 불러오지 않는다.
+    """
     x, y = mnist_reader.load_mnist(DATA_DIR, kind="train")
-    x_te, y_te = mnist_reader.load_mnist(DATA_DIR, kind="t10k")
     x = x.astype(np.float64) / 255.0
-    x_te = x_te.astype(np.float64) / 255.0
-    y, y_te = y.astype(np.int64), y_te.astype(np.int64)
+    y = y.astype(np.int64)
 
     if full_train:
-        return {"x_tr": x, "y_tr": y, "x_te": x_te, "y_te": y_te}
+        return {"x_tr": x, "y_tr": y}
 
-    # 계층 추출: 클래스별로 val 1000장씩
+    # 계층 추출: 클래스별로 val 1000장씩 (클래스 비율을 train/val에서 똑같이 유지)
     rng = np.random.default_rng(SPLIT_SEED)
     val_idx = []
     per_class = VAL_SIZE // 10
@@ -56,7 +58,6 @@ def load_split(full_train: bool = False) -> dict[str, np.ndarray]:
     return {
         "x_tr": x[mask], "y_tr": y[mask],
         "x_val": x[val_idx], "y_val": y[val_idx],
-        "x_te": x_te, "y_te": y_te,
     }
 
 
